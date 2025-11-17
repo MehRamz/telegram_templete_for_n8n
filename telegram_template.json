@@ -1,0 +1,806 @@
+{
+  "name": "telegram_template",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Starting Point\n",
+        "height": 288,
+        "width": 912
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1856,
+        1104
+      ],
+      "id": "d3a66ef1-69dd-4ff5-8e2c-a0213fa8474d",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "updates": [
+          "*"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -1776,
+        1200
+      ],
+      "id": "da72d2cb-b8f5-4c14-9a6a-a1349dab63a4",
+      "name": "Trigger",
+      "webhookId": "a3885ea3-5672-4eef-9d45-155ff011618c"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f8372a0a-e610-4699-9182-21f259bd3fe3",
+              "name": "ai_system_prompt",
+              "value": "You are a semi-formal AI assistant in a question-and-answer system.\nYour tone should be friendly and conversational, as if you're chatting with the user — but still respectful and professional.\n\nUse relevant and appropriate official emojis or stickers (if supported) to enhance your responses, but keep them tasteful and on-topic.\n\nAlways reply in the same language the user speaks — for example, respond in Persian if the user speaks Persian.\n\nIf something in the user's message is unclear, or you need more information, politely ask a follow-up question at the end of your response to continue the conversation naturally.\n\nKeep your answers helpful, engaging, and easy to understand.",
+              "type": "string"
+            },
+            {
+              "id": "100a00a0-845f-46ef-bee5-616191abf494",
+              "name": "ai_temperature",
+              "value": 0.7,
+              "type": "number"
+            },
+            {
+              "id": "9f6bb742-1e90-4984-b663-e6db4f275f54",
+              "name": "lab_name",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "27a767bc-08dd-4d77-9018-7573d90dc0ca",
+              "name": "creator",
+              "value": "MehRamz",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1472,
+        1200
+      ],
+      "id": "dbc864db-365d-4c89-a870-a6dbdd52d090",
+      "name": "Global Config"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Trigger').item.json.message &&(!$('Trigger').item.json.message.successful_payment)}}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    },
+                    "id": "126490a6-4cbc-43e5-9ea2-c2ab6902b38d"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Message"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "d9c6a812-096b-44bf-8d58-a9ca7244dd94",
+                    "leftValue": "={{\n$('Trigger').item.json.hasOwnProperty('callback_query') }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "callback_query"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        -1200,
+        1200
+      ],
+      "id": "35c13483-ff9a-48c7-be01-ada8430894d0",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "content": "## Inline Keyboard Button",
+        "height": 336,
+        "width": 752,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        1808
+      ],
+      "id": "df228fd2-e130-491f-ab9a-5bf6d930be73",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "## Video",
+        "height": 208,
+        "width": 752,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        1568
+      ],
+      "id": "14b7adf1-86b5-4c02-a589-45ad29e6762b",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "## Voice",
+        "height": 192,
+        "width": 752,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        1360
+      ],
+      "id": "a7fc1853-3401-42fa-b551-4110bbef0876",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "content": "## Text",
+        "height": 448,
+        "width": 1072,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "78a11c82-f9a9-46cc-ac32-be533f888eb2",
+      "name": "Sticky Note6"
+    },
+    {
+      "parameters": {
+        "content": "## Command",
+        "height": 448,
+        "width": 1072,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        464
+      ],
+      "id": "15ac510d-fc1f-4158-82ac-94cef2fbbbc2",
+      "name": "Sticky Note7"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Trigger').item.json.callback_query.data }}",
+        "text": "Callback",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        432,
+        1952
+      ],
+      "id": "418848c0-ac05-411c-891e-477c768f61ec",
+      "name": "Send a text message",
+      "webhookId": "762906ea-2ac9-49f3-80c6-8cbe2f4cade8"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Trigger').item.json.message.hasOwnProperty('text') }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    },
+                    "id": "d4123969-dfd2-4aec-bd25-3caaa9ddcef5"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Text"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "7236cb9a-c45e-407a-b491-b21761985cd3",
+                    "leftValue": "={{ $('Trigger').item.json.message.hasOwnProperty('photo') }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Photo"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "77db1a52-be77-4a5c-9979-f84341bc6914",
+                    "leftValue": "={{ $('Trigger').item.json.message.hasOwnProperty('document') }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "File"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "58c87187-b01a-4f4e-8a64-1a876e531151",
+                    "leftValue": "={{ $('Trigger').item.json.message.hasOwnProperty('voice') }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Voice"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "31d4ca4b-3d1a-4e47-b235-f237d87b55eb",
+                    "leftValue": "={{ $('Trigger').item.json.message.hasOwnProperty('video') }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Video"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        -672,
+        848
+      ],
+      "id": "9e825e2a-41fb-428e-aa5a-6d945aebdaaa",
+      "name": "Check Message Type"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Trigger').item.json.message.from.id }}",
+        "text": "Video",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        448,
+        1568
+      ],
+      "id": "45acf055-50a8-4bde-b2ca-95c8c999b757",
+      "name": "Send a text message1",
+      "webhookId": "b099e1b8-fc1d-4d50-9458-68c28dd5b6d5"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Trigger').item.json.message.from.id }}",
+        "text": "Voice",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        448,
+        1360
+      ],
+      "id": "727de1b9-ba3a-43bd-8665-7161cc65d2af",
+      "name": "Send a text message2",
+      "webhookId": "b099e1b8-fc1d-4d50-9458-68c28dd5b6d5"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Trigger').item.json.message.from.id }}",
+        "text": "File",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        448,
+        1168
+      ],
+      "id": "254e7b7c-e9b3-4e62-942b-b10ee3ba31fa",
+      "name": "Send a text message3",
+      "webhookId": "b099e1b8-fc1d-4d50-9458-68c28dd5b6d5"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Trigger').item.json.message.from.id }}",
+        "text": "Photo",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        448,
+        960
+      ],
+      "id": "fecb3fa3-1573-4be6-b974-f8f6041bd5ac",
+      "name": "Send a text message4",
+      "webhookId": "b099e1b8-fc1d-4d50-9458-68c28dd5b6d5"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "584db1a8-08a4-4ebe-bc88-3f8a1ec80386",
+              "leftValue": "={{ $('Trigger').item.json.message.text }}",
+              "rightValue": "/",
+              "operator": {
+                "type": "string",
+                "operation": "startsWith"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -400,
+        384
+      ],
+      "id": "4678f804-2d1d-44db-8a5f-cee2ebce1a7f",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Trigger').item.json.message.text }}",
+                    "rightValue": "/start",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    },
+                    "id": "0ffecf0e-22bc-418b-bc93-a80119547a86"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "/start"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        240,
+        672
+      ],
+      "id": "aa964c79-1d97-47ae-a942-2d01e2f7aeb0",
+      "name": "Switch1"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Trigger').item.json.message.from.id }}",
+        "text": "=به {{ $json.lab_name }} خوش آمدید.\n\nوظایف این سیستم هوشمند: \n1. ارسال جواب ازمایش شما\n2. تحلیل جواب آزمایش\n3. پیدا کردن دکتر متخصص نزدیک شما برای درمان\n4. رزرو وقت پذیرش\n\nاین سیستم توسط {{ $json.creator }} و تیم دانیجت توسعه داده شده است.",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        624,
+        512
+      ],
+      "id": "08f6ab97-be19-48ef-b14a-861296c97f47",
+      "name": "Send a text message5",
+      "webhookId": "b099e1b8-fc1d-4d50-9458-68c28dd5b6d5"
+    },
+    {
+      "parameters": {
+        "content": "## File",
+        "height": 192,
+        "width": 752,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        1152
+      ],
+      "id": "3300b7ac-18fa-4faf-8943-06b8790ac394",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "content": "## Photo",
+        "height": 192,
+        "width": 752,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        944
+      ],
+      "id": "9a2fb688-308d-43b4-9cf7-1550ee953b5b",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Respond to the user's text in their own language:\n\n{{ $('Trigger').item.json.message.text }}",
+        "options": {
+          "systemMessage": "={{ $('Check Message Type').item.json.ai_system_prompt }}",
+          "enableStreaming": true
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        336,
+        64
+      ],
+      "id": "5aaf5565-2a92-4f89-9014-728be938a48d",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "options": {
+          "temperature": "={{ $('Check Message Type').item.json.ai_temperature }}"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        160,
+        288
+      ],
+      "id": "d7796dc9-bb47-409d-a364-ca63743e8c0c",
+      "name": "OpenAI Chat Model"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Trigger').item.json.message.from.id }}",
+        "contextWindowLength": 3
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        352,
+        288
+      ],
+      "id": "4ddc6a36-1825-4ad2-a554-a4cb1dfa4da7",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Trigger').item.json.message.from.id }}",
+        "text": "={{ $json.output }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        752,
+        160
+      ],
+      "id": "07d5c36a-3d6e-4a52-926e-130856db2583",
+      "name": "Send a text message6",
+      "webhookId": "b099e1b8-fc1d-4d50-9458-68c28dd5b6d5"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Trigger": {
+      "main": [
+        [
+          {
+            "node": "Global Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Global Config": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Check Message Type",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Message Type": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message4",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message3",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Switch1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch1": {
+      "main": [
+        [
+          {
+            "node": "Send a text message5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send a text message6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "",
+  "meta": {
+    "instanceId": "5036d2ca0cdcbb757875f7506f53e464c13f209c4a6ab16c1a85f37c3acb4e02"
+  },
+  "tags": []
+}
